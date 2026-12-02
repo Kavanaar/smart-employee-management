@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Smart EMS{% endblock %}
+
+{% block content %}
+
+<div style="padding: 40px;">
+
+    <h1>Smart EMS - {{ dashboard_title }}</h1>
+
+    <h2>Welcome, {{ request.user.username }}!</h2>
+
+    <p>You have successfully logged in.</p>
+
+    <p>Email: {{ request.user.email }}</p>
+
+    <p>Role: {{ request.user.get_role_display }}</p>
+
+    <form method="POST" action="{% url 'accounts:logout' %}">
+
+        {% csrf_token %}
+
+        <button type="submit" class="logout-btn">
+            Logout
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Employee | Smart EMS{% endblock %}
+
+{% block content %}
+
+<div class="employee-form-container">
+
+    <div class="employee-form-header">
+
+        <div>
+            <h1>Add Employee</h1>
+            <p>Create a new employee account and profile</p>
+        </div>
+
+        <a href="{% url 'employees:employee_list' %}"
+           class="back-button">
+            Back to Employees
+        </a>
+
+    </div>
+
+    <form method="POST" class="employee-form">
+
+        {% csrf_token %}
+
+        <!-- Account Information -->
+
+        <section class="form-card">
+
+            <div class="form-card-header">
+                <h2>Account Information</h2>
+                <p>Personal details and login credentials</p>
+            </div>
+
+            {% if user_form.non_field_errors %}
+                <div class="form-error">
+                    {{ user_form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-grid">
+
+                {% for field in user_form %}
+
+                    <div class="form-field">
+
+                        {{ field.label_tag }}
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <div class="form-help">
+                                {{ field.help_text }}
+                            </div>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <div class="form-error">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Professional Information -->
+
+        <section class="form-card">
+
+            <div class="form-card-header">
+                <h2>Professional Information</h2>
+                <p>Employment and department details</p>
+            </div>
+
+            {% if employee_form.non_field_errors %}
+                <div class="form-error">
+                    {{ employee_form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-grid">
+
+                {% for field in employee_form %}
+
+                    <div class="form-field">
+
+                        {{ field.label_tag }}
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <div class="form-help">
+                                {{ field.help_text }}
+                            </div>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <div class="form-error">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Form Actions -->
+
+        <div class="form-actions">
+
+            <a href="{% url 'employees:employee_list' %}"
+               class="cancel-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="create-button">
+                Create Employee
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

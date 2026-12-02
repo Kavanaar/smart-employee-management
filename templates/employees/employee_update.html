@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Employee | Smart EMS{% endblock %}
+
+{% block content %}
+
+<div class="ems-form-page">
+
+    <div class="ems-card">
+
+        <h1>Update Employee</h1>
+
+        <p class="ems-description">
+            Update information for {{ employee.employee_id }}
+        </p>
+
+        <form method="POST" class="ems-update-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="ems-form-actions">
+
+                <button type="submit" class="ems-btn ems-primary">
+                    Save Changes
+                </button>
+
+                <a class="ems-btn ems-secondary"
+                   href="{% url 'employees:employee_list' %}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
